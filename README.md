@@ -53,7 +53,7 @@ thai-id-generator/
 ├── .github/workflows/ci.yml         CI: audit, typecheck, test, build, deploy
 ├── public/
 │   ├── fonts/                       Self-hosted woff2 subsets
-│   ├── icons/                       PWA icons + favicon (generated)
+│   ├── icons/                       icon.svg master, favicon.svg small-size cut, generated PNG/ICO set
 │   └── theme-init.js                Theme-flash prevention (loaded before bundle)
 ├── src/
 │   ├── generator.ts                 checkDigit, generateThaiId, formatThaiId, traceCheckDigit
@@ -70,6 +70,7 @@ thai-id-generator/
 ├── tests/setup.ts                   Vitest globals (matchMedia, localStorage shim, clipboard)
 ├── index.html                       Markup with strict CSP + iOS meta tags
 ├── package.json, tsconfig.json, vite.config.ts, vitest.config.ts, bun.lock
+├── pwa-assets.config.ts             Icon generator preset (zero padding, blue full-bleed maskable/Apple)
 ├── CLAUDE.md                        Conventions for AI assistants and contributors
 └── LICENSE                          MIT
 ```

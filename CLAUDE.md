@@ -157,7 +157,9 @@ The digit-meaning breakdown uses five Tailwind utility classes that wrap a coord
 | `segment-location` | emerald-50/900/200 → emerald-950@40 / 200 / 800@60 |
 | `segment-volume` | amber-50/900/200 → amber-950@40 / 200 / 800@60 |
 | `segment-sequence` | violet-50/900/200 → violet-950@40 / 200 / 800@60 |
-| `segment-check` | reuses `--color-app-accent-*` (Thai-flag crimson) |
+| `segment-check` | Thai-flag crimson `--color-segment-check-*`: `#fdecef`/`#7a1024`/`#a51931` → `#c8203f`@16 / `#f4546f` / `#c8203f` |
+
+Crimson marks the check digit and nothing else: `segment-check` also styles the check-digit result in `src/algorithm-view.ts`, and the app icon (`public/icons/icon.svg`) paints its thirteenth cell red. The interface accent (`--color-app-accent-*`) is Thai-flag blue `#1f3a93`, the same blue as the icon tile.
 
 When adding a new colour-coded surface, define a new pair of tokens and `@utility` rather than hard-coding Tailwind class strings in TypeScript.
 

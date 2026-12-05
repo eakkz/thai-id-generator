@@ -63,8 +63,7 @@ export function renderAlgorithmTrace(container: HTMLElement, first12: string): v
     stat(
       t('algo.checkDigit'),
       String(trace.checkDigit),
-      'bg-app-accent-soft ring-1 ring-app-accent/30',
-      'text-app-accent-strong',
+      'segment-check ring-1',
     ),
   );
   container.appendChild(summary);
