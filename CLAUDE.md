@@ -25,7 +25,7 @@ The application:
 | `Tailwind CSS` | `^4.0.0` | CSS-first design tokens via `@tailwindcss/vite` |
 | `vite-plugin-pwa` | `^1.3.0` | Service worker (`generateSW`) and web manifest |
 | `Vitest` | `^4.1.7` | Test runner |
-| `happy-dom` | `^20.9.0` | DOM environment for tests |
+| `happy-dom` | `^21.0.4` | DOM environment for tests |
 
 ## Architecture
 
@@ -179,7 +179,7 @@ When adding a new colour-coded surface, define a new pair of tokens and `@utilit
 | Concern | Rule |
 | --- | --- |
 | Runner | `Vitest` `^4.x`. |
-| Environment | `happy-dom` `^20.x` configured in `vitest.config.ts`. |
+| Environment | `happy-dom` `^21.x` configured in `vitest.config.ts`. |
 | Location | Co-located with source: `src/foo.ts` + `src/foo.test.ts`. |
 | Setup | `tests/setup.ts` provides `localStorage`, `matchMedia`, and `navigator.clipboard` shims. Do not remove. |
 | Coverage gate | 90% on lines, branches, functions, statements. CI fails below this. |

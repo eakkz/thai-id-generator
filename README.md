@@ -33,7 +33,7 @@
 | `Tailwind CSS` | `^4.0.0` | Design tokens and utilities via `@tailwindcss/vite` |
 | `vite-plugin-pwa` | `^1.3.0` | Service worker and web manifest via Workbox |
 | `Vitest` | `^4.1.7` | Test runner |
-| `happy-dom` | `^20.9.0` | Headless DOM environment for tests |
+| `happy-dom` | `^21.0.4` | Headless DOM environment for tests |
 
 ## Architecture
 
