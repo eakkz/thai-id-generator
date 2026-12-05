@@ -21,17 +21,14 @@ type StringTable = Record<string, string>;
 const STRINGS: Record<Lang, StringTable> = {
   en: {
     "app.title": "Thai National ID Generator",
-    "app.subtitle":
-      "Educational demonstration of the 13-digit checksum algorithm.",
     "lang.label": "Language",
     "theme.toggle.light": "Switch to light mode",
     "theme.toggle.dark": "Switch to dark mode",
-    "id.placeholder": "Press Generate to produce an ID.",
     "id.section": "Generated Thai national ID",
     "id.copy": "Copy",
     "id.copied": "Copied",
     "id.copyFailed": "Copy failed. Press and hold the number to copy it.",
-    "id.generate": "Generate",
+    "id.generate": "New number",
     "algo.heading": "How the algorithm works",
     "algo.intro":
       "The 13th digit is computed from the first 12 digits. Each digit is multiplied by a weight (13 descending to 2), the products are summed, and the sum is taken modulo 11. The check digit is (11 − remainder) modulo 10.",
@@ -43,7 +40,9 @@ const STRINGS: Record<Lang, StringTable> = {
     "algo.remainder": "Sum mod 11",
     "algo.checkDigit": "Check digit",
     "algo.formula": "(11 − remainder) mod 10",
-    "disclaimer.heading": "Educational use only",
+    "warning.summary":
+      "Sample number for learning. Never use it to impersonate anyone or on real forms.",
+    "warning.more": "Details",
     "disclaimer.body":
       "The numbers produced by this tool satisfy the Thai national ID checksum for the sole purpose of demonstrating the algorithm. The numbers are not real identities. They must not be used to impersonate any person, to complete real forms, to commit fraud, or for any purpose that affects the integrity of another person’s identity.",
     "footer.source": "Source on GitHub",
@@ -88,17 +87,14 @@ const STRINGS: Record<Lang, StringTable> = {
   },
   th: {
     "app.title": "โปรแกรมสร้างเลขบัตรประชาชนไทย",
-    "app.subtitle":
-      "ตัวอย่างการสุ่มเลขบัตรประชาชนไทย 13 หลัก เพื่อการศึกษาเท่านั้น",
     "lang.label": "ภาษา",
     "theme.toggle.light": "เปลี่ยนเป็นโหมดสว่าง",
     "theme.toggle.dark": "เปลี่ยนเป็นโหมดมืด",
-    "id.placeholder": "กดปุ่ม “สุ่ม” เพื่อสร้างหมายเลข 13 หลัก",
     "id.section": "เลขบัตรประชาชนที่สุ่มได้",
     "id.copy": "คัดลอก",
     "id.copied": "คัดลอกแล้ว",
     "id.copyFailed": "คัดลอกไม่สำเร็จ กดค้างที่หมายเลขเพื่อคัดลอกเอง",
-    "id.generate": "สุ่ม",
+    "id.generate": "สุ่มใหม่",
     "algo.heading": "อัลกอริทึมทำงานอย่างไร",
     "algo.intro":
       "หลักที่ 13 คำนวณจาก 12 หลักแรก โดยนำแต่ละหลักไปคูณกับค่าน้ำหนักที่ไล่จาก 13 ลงมาถึง 2 แล้วรวมผลคูณทั้งหมดและหารผลรวมด้วย 11 จากนั้นนำเศษที่ได้เข้าสูตร (11 − เศษ) mod 10 ก็จะได้หลักตรวจสอบ",
@@ -110,7 +106,8 @@ const STRINGS: Record<Lang, StringTable> = {
     "algo.remainder": "เศษ (ผลรวม mod 11)",
     "algo.checkDigit": "หลักตรวจสอบ",
     "algo.formula": "(11 − เศษ) mod 10",
-    "disclaimer.heading": "เพื่อการศึกษาเท่านั้น",
+    "warning.summary": "เลขสมมติเพื่อการศึกษา ห้ามใช้แอบอ้างหรือกรอกเอกสารจริง",
+    "warning.more": "อ่านเพิ่ม",
     "disclaimer.body":
       "หมายเลขที่สร้างจากเครื่องมือนี้มีหลักตรวจสอบถูกต้องตามสูตรของเลขบัตรประชาชนไทย มีไว้เพื่อศึกษาอัลกอริทึมเท่านั้น และไม่ใช่เลขจริงของบุคคลใด ห้ามนำไปแอบอ้างเป็นผู้อื่น กรอกแบบฟอร์มจริง ฉ้อโกง หรือใช้ในทางใดก็ตามที่กระทบต่อตัวตนของบุคคลอื่น",
     "footer.source": "ซอร์สโค้ดบน GitHub",

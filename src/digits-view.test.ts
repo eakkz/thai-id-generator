@@ -53,6 +53,12 @@ describe('renderDigitsBreakdown', () => {
     expect(container.querySelector('.truncate, .text-\\[10px\\]')).toBeNull();
   });
 
+  it('labels the person-type codes with an h2 so heading levels follow the page h1', () => {
+    renderDigitsBreakdown(container, '1012345678907');
+    expect(container.querySelector('h3')).toBeNull();
+    expect(container.querySelector('h2')?.textContent).toBe('Person-type codes (position 1)');
+  });
+
   it('renders all 8 person-type codes', () => {
     renderDigitsBreakdown(container, '1012345678907');
     const codeRows = container.querySelectorAll('dl > div');

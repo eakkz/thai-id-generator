@@ -196,15 +196,16 @@
   html.dark {
     color-scheme: dark;
   }
-  /* Fluid size for the 13-digit ID display so the value scales smoothly
-   * between the iPhone SE viewport and a 4K desktop without crossing a
-   * Tailwind breakpoint that previously caused overflow at `lg` (60 px text
-   * inside a `max-w-2xl` card). The clamp range guarantees the formatted
-   * string fits at all viewport widths ≥ 360 px; `overflow-wrap: anywhere`
-   * is the safety net for the rare narrower devices. */
+  /* Fluid size for the 13-digit ID display. The formatted value is 17
+   * monospace glyphs of 0.6 em each, so `7.4vw` makes it 75.5% of the
+   * viewport width, inside the card's content box from 320 px upward; the
+   * `3rem` cap applies from about 650 px. `overflow-wrap: anywhere` is the
+   * safety net for 200% text, and `min-height` reserves the line before
+   * the first ID renders so nothing below it shifts. */
   #id-display {
-    font-size: clamp(1.5rem, 5.5vw, 3rem);
+    font-size: clamp(1.25rem, 7.4vw, 3rem);
     line-height: 1.1;
+    min-height: 1.1em;
     overflow-wrap: anywhere;
   }
   /* Respect the iOS safe-area insets declared by `viewport-fit=cover` in
@@ -305,11 +306,22 @@
   }
 }
 
-/* Update-banner enter animation. Guarded by `prefers-reduced-motion:
- * no-preference` so the reduced-motion guarantee above remains intact. */
+/* Enter animations for the update banner and each generated ID. Guarded by
+ * `prefers-reduced-motion: no-preference` so the reduced-motion guarantee
+ * above remains intact. */
 @media (prefers-reduced-motion: no-preference) {
   .pwa-update-banner {
     animation: pwa-banner-in 200ms ease-out;
+  }
+  /* Each generated ID mounts a fresh span, so this fade replays on every
+     Generate press and confirms that the number changed. */
+  #id-display > span {
+    animation: id-in 150ms ease-out;
+  }
+  @keyframes id-in {
+    from {
+      opacity: 0;
+    }
   }
   @keyframes pwa-banner-in {
     from {
@@ -327,7 +339,7 @@
  * explicit border so the surface delineation survives when user colour
  * overrides flatten the design tokens. */
 @media (forced-colors: active) {
-  [role='note'],
+  #warning,
   .pwa-update-banner,
   details {
     border: 1px solid CanvasText;

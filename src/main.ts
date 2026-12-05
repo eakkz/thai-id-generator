@@ -4,9 +4,9 @@ import { initLang, setLang, t, applyTranslations, getLang, type Lang } from './i
 import { initTheme, toggleTheme, getTheme } from './theme';
 import { log } from './logger';
 import { registerServiceWorker } from './sw-register';
-import { renderAlgorithmTrace, clearAlgorithmTrace } from './algorithm-view';
-import { renderDigitsBreakdown, clearDigitsBreakdown } from './digits-view';
-import { clearChildren } from './dom';
+import { renderAlgorithmTrace } from './algorithm-view';
+import { renderDigitsBreakdown } from './digits-view';
+import { clearChildren, el } from './dom';
 import { showUpdateBanner } from './update-banner';
 
 /** Options accepted by `bootstrap`. */
@@ -35,8 +35,8 @@ const COPY_RESET_MS = 1500;
  *     document.
  *  2. Registers click handlers for the generate, copy, theme, and language
  *     controls.
- *  3. Lazily populates the algorithm and digits-breakdown panels on first
- *     expand.
+ *  3. Generates the first ID, so a visitor can copy without pressing
+ *     Generate, and renders both explanation panels for it.
  *  4. Registers the service worker (unless `registerSW: false`) and mounts the
  *     update banner when a new version is available.
  *
@@ -55,9 +55,7 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   const langEn = byId<HTMLButtonElement>('lang-en');
   const langTh = byId<HTMLButtonElement>('lang-th');
   const algoBody = byId<HTMLDivElement>('algo-body');
-  const algoDetails = byId<HTMLDetailsElement>('algo-details');
   const digitsBody = byId<HTMLDivElement>('digits-body');
-  const digitsDetails = byId<HTMLDetailsElement>('digits-details');
 
   // The current 13-digit raw value, without separators, used by Copy and the
   // language-switch handler so re-renders stay synchronised with the display.
@@ -66,8 +64,12 @@ export function bootstrap(options: BootstrapOptions = {}): void {
 
   function setIdDisplay(raw: string): void {
     currentRawId = raw;
+    // A fresh span per ID restarts the CSS fade-in (`#id-display > span` in
+    // `src/style.css`), which confirms that Generate produced a new number.
     clearChildren(idDisplay);
-    idDisplay.textContent = formatThaiId(raw);
+    const value = el('span', '');
+    value.textContent = formatThaiId(raw);
+    idDisplay.appendChild(value);
     btnCopy.disabled = false;
   }
 
@@ -100,7 +102,6 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   }
 
   async function onCopy(): Promise<void> {
-    if (!currentRawId) return;
     // The clipboard receives the raw 13-digit number so downstream form fields
     // and validators accept it without further parsing. `navigator.clipboard` is
     // Baseline Widely Available and the app ships only over HTTPS, so no
@@ -145,10 +146,8 @@ export function bootstrap(options: BootstrapOptions = {}): void {
     langEn.setAttribute('aria-pressed', String(lang === 'en'));
     langTh.setAttribute('aria-pressed', String(lang === 'th'));
     updateThemeToggleAria();
-    if (currentRawId) {
-      renderAlgorithmTrace(algoBody, currentRawId.slice(0, 12));
-      renderDigitsBreakdown(digitsBody, currentRawId);
-    }
+    renderAlgorithmTrace(algoBody, currentRawId.slice(0, 12));
+    renderDigitsBreakdown(digitsBody, currentRawId);
   }
 
   initTheme();
@@ -157,8 +156,6 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   langTh.setAttribute('aria-pressed', String(initialLang === 'th'));
   applyTranslations();
   updateThemeToggleAria();
-  clearAlgorithmTrace(algoBody);
-  clearDigitsBreakdown(digitsBody);
 
   btnGenerate.addEventListener('click', onGenerate);
   btnCopy.addEventListener('click', () => {
@@ -168,13 +165,7 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   langEn.addEventListener('click', () => selectLang('en'));
   langTh.addEventListener('click', () => selectLang('th'));
 
-  algoDetails.addEventListener('toggle', () => {
-    if (algoDetails.open && !currentRawId) onGenerate();
-  });
-
-  digitsDetails.addEventListener('toggle', () => {
-    if (digitsDetails.open && !currentRawId) onGenerate();
-  });
+  onGenerate();
 
   if (registerSW) {
     void registerServiceWorker((applyUpdate) => {
