@@ -40,7 +40,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "generate-icons": "pwa-assets-generator --preset minimal-2023 public/icons/icon.svg"
+    "generate-icons": "pwa-assets-generator"
   },
   "type": "module"
 }

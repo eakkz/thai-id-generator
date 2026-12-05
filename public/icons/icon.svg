@@ -1,8 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#A51931"/>
-  <g fill="#FFFFFF" font-family="'JetBrains Mono','SF Mono',ui-monospace,monospace" font-weight="700" text-anchor="middle">
-    <text x="256" y="232" font-size="176" letter-spacing="-8">13</text>
-    <text x="256" y="356" font-size="64" letter-spacing="4" opacity="0.92">ID</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img">
+  <title>Thai ID Generator</title>
+  <!-- Thirteen cells draw "13", one cell per ID digit. The thirteenth cell is the
+       check digit, so it alone is red. Grid: cell 44, gap 8, pitch 52; the "3"
+       sits half a pitch closer to the "1" to compensate for its open left side.
+       Every cell stays within 160 units of the centre, inside the 204.8-unit
+       maskable safe circle. Red #FF5A6E replaces flag crimson #A51931 on this
+       tile because crimson measures 1.34:1 against #1F3A93; #FF5A6E measures 3.33:1. -->
+  <rect width="512" height="512" rx="112" fill="#1F3A93"/>
+  <g fill="#FFFFFF">
+    <rect x="169" y="126" width="44" height="44" rx="6"/>
+    <rect x="117" y="178" width="44" height="44" rx="6"/>
+    <rect x="169" y="178" width="44" height="44" rx="6"/>
+    <rect x="169" y="230" width="44" height="44" rx="6"/>
+    <rect x="169" y="282" width="44" height="44" rx="6"/>
+    <rect x="169" y="334" width="44" height="44" rx="6"/>
+    <rect x="247" y="126" width="44" height="44" rx="6"/>
+    <rect x="299" y="126" width="44" height="44" rx="6"/>
+    <rect x="351" y="178" width="44" height="44" rx="6"/>
+    <rect x="299" y="230" width="44" height="44" rx="6"/>
+    <rect x="351" y="282" width="44" height="44" rx="6"/>
+    <rect x="299" y="334" width="44" height="44" rx="6"/>
   </g>
-  <rect x="48" y="392" width="416" height="6" rx="3" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="247" y="334" width="44" height="44" rx="6" fill="#FF5A6E"/>
 </svg>

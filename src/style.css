@@ -96,7 +96,12 @@
   color: var(--color-app-text);
 }
 
-/* Design tokens — Thai-flag-inspired modern minimal palette. */
+/* Design tokens — Thai-flag-inspired modern minimal palette.
+ *
+ * The accent is the brightened Thai-flag blue `#1f3a93` shared with the app
+ * icon (`public/icons/icon.svg`). White text on it measures 10.07:1. Flag
+ * crimson is reserved for the check digit (`--color-segment-check-*`) so red
+ * always marks the one computed digit, in the icon and in the interface. */
 @theme {
   --color-app-bg: #fafaf9;
   --color-app-surface: #ffffff;
@@ -104,9 +109,9 @@
   --color-app-text: #0f172a;
   --color-app-muted: #475569;
   --color-app-border: #e2e8f0;
-  --color-app-accent: #a51931;
-  --color-app-accent-strong: #7a1024;
-  --color-app-accent-soft: #fdecef;
+  --color-app-accent: #1f3a93;
+  --color-app-accent-strong: #152a6e;
+  --color-app-accent-soft: #eef2fc;
 
   /* Segment chip palette used by the digit-meaning breakdown.
    * Each segment defines a background, foreground, and ring colour so the
@@ -125,6 +130,9 @@
   --color-segment-sequence-bg: #f5f3ff;
   --color-segment-sequence-text: #4c1d95;
   --color-segment-sequence-ring: #ddd6fe;
+  --color-segment-check-bg: #fdecef;
+  --color-segment-check-text: #7a1024;
+  --color-segment-check-ring: #a51931;
 
   --font-sans: 'Noto Sans Thai Looped', 'Noto Sans Thai Looped Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -132,10 +140,12 @@
 
 /* Dark-mode token overrides — applied when .dark is on <html>.
  *
- * The accent stays in the Thai-flag crimson family for brand identity.
- * The dark value `#c8203f` lifts the light `#a51931` for visibility while
- * preserving hue. White text on `#c8203f` measures 5.4:1 (WCAG AA normal
- * text), restoring contrast on the primary Generate button.
+ * The dark accent `#3b5bdb` lifts the light `#1f3a93` for visibility while
+ * preserving hue. White text on `#3b5bdb` measures 5.67:1 (WCAG AA normal
+ * text) on the primary Generate button, and the accent itself measures 3.49:1
+ * against `#0c0a09` (WCAG 1.4.11 non-text contrast). `#9db1ff` text measures
+ * 8.47:1 on the `#1c1917` surface. The check-digit crimson keeps the lifted
+ * `#c8203f` / `#f4546f` pair.
  *
  * The border moves from `#27272a` (zinc-800) to `#292524` (stone-800) so the
  * neutral family matches the surfaces above and below it. */
@@ -146,9 +156,9 @@
   --color-app-text: #f8fafc;
   --color-app-muted: #94a3b8;
   --color-app-border: #292524;
-  --color-app-accent: #c8203f;
-  --color-app-accent-strong: #f4546f;
-  --color-app-accent-soft: rgb(200 32 63 / 0.16);
+  --color-app-accent: #3b5bdb;
+  --color-app-accent-strong: #9db1ff;
+  --color-app-accent-soft: rgb(59 91 219 / 0.16);
 
   /* Segment chip overrides for dark mode. Backgrounds use the matching
    * Tailwind 950 hue at 40% alpha so the chip blends into the dark surface
@@ -166,6 +176,9 @@
   --color-segment-sequence-bg: rgb(46 16 101 / 0.4);
   --color-segment-sequence-text: #ddd6fe;
   --color-segment-sequence-ring: rgb(91 33 182 / 0.6);
+  --color-segment-check-bg: rgb(200 32 63 / 0.16);
+  --color-segment-check-text: #f4546f;
+  --color-segment-check-ring: #c8203f;
 }
 
 @layer base {
@@ -268,9 +281,9 @@
   --tw-ring-color: var(--color-segment-sequence-ring);
 }
 @utility segment-check {
-  background-color: var(--color-app-accent-soft);
-  color: var(--color-app-accent-strong);
-  --tw-ring-color: var(--color-app-accent);
+  background-color: var(--color-segment-check-bg);
+  color: var(--color-segment-check-text);
+  --tw-ring-color: var(--color-segment-check-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {
