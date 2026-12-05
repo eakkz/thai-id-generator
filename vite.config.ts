@@ -21,7 +21,7 @@ export default defineConfig({
       manifest: {
         name: 'โปรแกรมสร้างเลขบัตรประชาชนไทย',
         short_name: 'เลขบัตร ปชช.',
-        description: 'เครื่องมือเพื่อการศึกษา สาธิตอัลกอริทึมเลขตรวจสอบของบัตรประชาชนไทย 13 หลัก',
+        description: 'เครื่องมือเพื่อการศึกษา สาธิตวิธีคำนวณหลักตรวจสอบของเลขบัตรประชาชนไทย 13 หลัก',
         start_url: '/thai-id-generator/',
         scope: '/thai-id-generator/',
         display: 'standalone',

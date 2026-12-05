@@ -25,7 +25,7 @@ The application:
 | `Tailwind CSS` | `^4.0.0` | CSS-first design tokens via `@tailwindcss/vite` |
 | `vite-plugin-pwa` | `^1.3.0` | Service worker (`generateSW`) and web manifest |
 | `Vitest` | `^4.1.7` | Test runner |
-| `happy-dom` | `^20.9.0` | DOM environment for tests |
+| `happy-dom` | `^21.0.4` | DOM environment for tests |
 
 ## Architecture
 
@@ -112,7 +112,7 @@ Every code comment, JSDoc block, README, and `*.md` file in this repository foll
 
 - Source modules live directly in `src/`. No sub-folders. The algorithm (`generator.ts`) avoids DOM and `localStorage`; renderers (`*-view.ts`, `dom.ts`) build output through `src/dom.ts`; browser integrations (`i18n.ts`, `theme.ts`, `logger.ts`, `sw-register.ts`) wrap their respective platform APIs; `main.ts` wires everything together.
 - Tests live next to the file they cover with the suffix `.test.ts`. The `tests/` directory holds the Vitest setup file only.
-- `public/` files are copied verbatim into `dist/` by Vite. Use it for assets that must keep their filenames (icons, fonts, `theme-init.js`, `.nojekyll`).
+- `public/` files are copied verbatim into `dist/` by Vite. Use it for assets that must keep their filenames (icons, fonts, `theme-init.js`). Dotfiles are not deployed: `actions/upload-pages-artifact` v4 and later exclude them from the Pages artifact.
 
 ## Common patterns
 
@@ -179,7 +179,7 @@ When adding a new colour-coded surface, define a new pair of tokens and `@utilit
 | Concern | Rule |
 | --- | --- |
 | Runner | `Vitest` `^4.x`. |
-| Environment | `happy-dom` `^20.x` configured in `vitest.config.ts`. |
+| Environment | `happy-dom` `^21.x` configured in `vitest.config.ts`. |
 | Location | Co-located with source: `src/foo.ts` + `src/foo.test.ts`. |
 | Setup | `tests/setup.ts` provides `localStorage`, `matchMedia`, and `navigator.clipboard` shims. Do not remove. |
 | Coverage gate | 90% on lines, branches, functions, statements. CI fails below this. |

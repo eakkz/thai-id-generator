@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="เครื่องมือเพื่อการศึกษา สาธิตอัลกอริทึมเลขตรวจสอบของบัตรประชาชนไทย 13 หลัก" />
+    <meta name="description" content="เครื่องมือเพื่อการศึกษา สาธิตวิธีคำนวณหลักตรวจสอบของเลขบัตรประชาชนไทย 13 หลัก" />
     <meta name="robots" content="noindex" />
     <title>โปรแกรมสร้างเลขบัตรประชาชนไทย</title>
     <link rel="icon" href="icons/favicon.ico" sizes="any" />
@@ -19,7 +19,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'"
     />
     <script src="theme-init.js"></script>
     <!-- Preload the Thai glyph subset: the interface renders in Thai on first
@@ -125,7 +125,8 @@
       <main id="main" class="mt-8 flex flex-1 flex-col gap-6">
         <!-- ID display card -->
         <section
-          aria-label="Generated Thai national ID"
+          aria-label="เลขบัตรประชาชนที่สุ่มได้"
+          data-i18n-aria="id.section"
           class="rounded-2xl border border-app-border bg-app-surface p-6 sm:p-8 shadow-sm"
         >
           <div
@@ -134,7 +135,7 @@
             aria-live="polite"
           >
             <span class="text-muted font-normal text-xl sm:text-2xl" data-i18n="id.placeholder">
-              กดปุ่มเพื่อสุ่มหมายเลข 13 หลัก
+              กดปุ่ม “สุ่ม” เพื่อสร้างหมายเลข 13 หลัก
             </span>
           </div>
           <div class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-app-accent-soft px-2 py-0.5 text-xs font-semibold text-app-accent-strong">
@@ -211,9 +212,9 @@
             <span data-i18n="disclaimer.heading">เพื่อการศึกษาเท่านั้น</span>
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-app" data-i18n="disclaimer.body">
-            หมายเลขที่สร้างจากเครื่องมือนี้ผ่านการตรวจเช็คซัมของเลขบัตรประชาชนไทยเพื่อจุดประสงค์ในการศึกษาอัลกอริทึมเท่านั้น
-            หมายเลขเหล่านี้ไม่ใช่เลขจริงของบุคคลใด ห้ามนำไปใช้แอบอ้างเป็นผู้อื่น กรอกแบบฟอร์ม ฉ้อโกง
-            หรือกระทำการใดที่กระทบต่อตัวตนของผู้อื่น
+            หมายเลขที่สร้างจากเครื่องมือนี้มีหลักตรวจสอบถูกต้องตามสูตรของเลขบัตรประชาชนไทย
+            มีไว้เพื่อศึกษาอัลกอริทึมเท่านั้น และไม่ใช่เลขจริงของบุคคลใด ห้ามนำไปแอบอ้างเป็นผู้อื่น
+            กรอกแบบฟอร์มจริง ฉ้อโกง หรือใช้ในทางใดก็ตามที่กระทบต่อตัวตนของบุคคลอื่น
           </p>
         </section>
 
@@ -268,7 +269,7 @@
 
       <footer class="mt-10 pt-6 text-center text-xs text-muted">
         <a
-          href="https://github.com/su-ekachai/thai-id-generator"
+          href="https://github.com/eakkz/thai-id-generator"
           target="_blank"
           rel="noopener noreferrer"
           class="underline-offset-4 hover:text-app hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
