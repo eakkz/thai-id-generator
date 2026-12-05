@@ -25,7 +25,6 @@ export default defineConfig({
         start_url: '/thai-id-generator/',
         scope: '/thai-id-generator/',
         display: 'standalone',
-        orientation: 'portrait',
         background_color: '#fafaf9',
         theme_color: '#1f3a93',
         lang: 'th',

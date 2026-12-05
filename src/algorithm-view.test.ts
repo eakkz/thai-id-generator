@@ -47,6 +47,14 @@ describe('renderAlgorithmTrace', () => {
     expect(headers).toEqual(['ตำแหน่ง', 'หลัก', 'น้ำหนัก', 'ผลคูณ']);
   });
 
+  it('makes the table scroller a named, keyboard-focusable region', () => {
+    renderAlgorithmTrace(container, '101234567890');
+    const scroller = container.querySelector<HTMLElement>('.overflow-x-auto')!;
+    expect(scroller.tabIndex).toBe(0);
+    expect(scroller.getAttribute('role')).toBe('region');
+    expect(scroller.getAttribute('aria-label')).toBe('How the algorithm works');
+  });
+
   it('rejects malformed input', () => {
     expect(() => renderAlgorithmTrace(container, 'abc')).toThrow();
   });

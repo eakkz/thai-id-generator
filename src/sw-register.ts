@@ -52,7 +52,7 @@ export async function registerServiceWorker(onUpdate: OnUpdateAvailable): Promis
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
 
   try {
-    const { registerSW } = await import(/* @vite-ignore */ 'virtual:pwa-register');
+    const { registerSW } = await import('virtual:pwa-register');
     const update = registerSW({
       immediate: true,
       onNeedRefresh() {

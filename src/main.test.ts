@@ -13,6 +13,7 @@ const FIXTURE_HTML = `
   </div>
   <button id="btn-generate" type="button"><span data-i18n="id.generate">Generate</span></button>
   <button id="btn-copy" type="button" disabled><span id="btn-copy-label" data-i18n="id.copy">Copy</span></button>
+  <p id="copy-status" role="status" class="sr-only"></p>
   <button id="theme-toggle" type="button" data-i18n-aria="theme.toggle.dark"></button>
   <button id="lang-en" type="button" aria-pressed="true">EN</button>
   <button id="lang-th" type="button" aria-pressed="false">TH</button>
@@ -190,5 +191,107 @@ describe('bootstrap', () => {
     await vi.waitFor(() => expect(writeText).toHaveBeenCalled());
     // A failed copy must not report success.
     expect(document.getElementById('btn-copy-label')!.textContent).toBe('Copy');
+  });
+  it('announces a successful copy through the status region', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('lang-en')!.click();
+    document.getElementById('btn-generate')!.click();
+    const copy = document.getElementById('btn-copy')!;
+    copy.click();
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalled());
+    const status = document.getElementById('copy-status')!;
+    await vi.waitFor(() => expect(status.textContent).toBe('Copied'));
+    expect(copy.dataset.copied).toBe('true');
+    vi.advanceTimersByTime(1600);
+    expect(copy.dataset.copied).toBeUndefined();
+    expect(status.textContent).toBe('');
+  });
+
+  it('shows a visible failure message and selects the number when the clipboard rejects', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('blocked'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('lang-en')!.click();
+    document.getElementById('btn-generate')!.click();
+    document.getElementById('btn-copy')!.click();
+    const status = document.getElementById('copy-status')!;
+    await vi.waitFor(() =>
+      expect(status.textContent).toBe('Copy failed. Press and hold the number to copy it.'),
+    );
+    expect(status.classList.contains('sr-only')).toBe(false);
+    expect(document.getSelection()?.toString().replace(/-/g, '')).toMatch(/^\d{13}$/);
+  });
+
+  it('clears the copy status on language switch and on generate', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('blocked'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('btn-generate')!.click();
+    const status = document.getElementById('copy-status')!;
+    const fail = async (): Promise<void> => {
+      document.getElementById('btn-copy')!.click();
+      await vi.waitFor(() => expect(status.textContent).not.toBe(''));
+    };
+    await fail();
+    document.getElementById('lang-th')!.click();
+    expect(status.textContent).toBe('');
+    expect(status.classList.contains('sr-only')).toBe(true);
+    await fail();
+    document.getElementById('btn-generate')!.click();
+    expect(status.textContent).toBe('');
+    expect(status.classList.contains('sr-only')).toBe(true);
+  });
+
+  it('resets the Copied state when Generate replaces the number', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('lang-en')!.click();
+    document.getElementById('btn-generate')!.click();
+    const copy = document.getElementById('btn-copy')!;
+    copy.click();
+    await vi.waitFor(() => expect(copy.dataset.copied).toBe('true'));
+    document.getElementById('btn-generate')!.click();
+    expect(document.getElementById('btn-copy-label')!.textContent).toBe('Copy');
+    expect(copy.dataset.copied).toBeUndefined();
+  });
+
+  it('resets the Copied state on language switch', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('lang-en')!.click();
+    document.getElementById('btn-generate')!.click();
+    const copy = document.getElementById('btn-copy')!;
+    copy.click();
+    await vi.waitFor(() => expect(copy.dataset.copied).toBe('true'));
+    document.getElementById('lang-th')!.click();
+    expect(document.getElementById('btn-copy-label')!.textContent).toBe('คัดลอก');
+    expect(copy.dataset.copied).toBeUndefined();
+  });
+
+  it('keeps the failure message when a rejected copy follows a successful one', async () => {
+    vi.useFakeTimers();
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('blocked'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    bootstrap({ registerSW: false });
+    document.getElementById('lang-en')!.click();
+    document.getElementById('btn-generate')!.click();
+    const copy = document.getElementById('btn-copy')!;
+    const status = document.getElementById('copy-status')!;
+    copy.click();
+    await vi.waitFor(() => expect(copy.dataset.copied).toBe('true'));
+    copy.click();
+    await vi.waitFor(() => expect(status.classList.contains('sr-only')).toBe(false));
+    expect(document.getElementById('btn-copy-label')!.textContent).toBe('Copy');
+    expect(copy.dataset.copied).toBeUndefined();
+    vi.advanceTimersByTime(1600);
+    expect(status.textContent).toBe('Copy failed. Press and hold the number to copy it.');
   });
 });
