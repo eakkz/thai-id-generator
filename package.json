@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/su-ekachai/thai-id-generator.git"
+    "url": "https://github.com/eakkz/thai-id-generator.git"
   },
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
@@ -22,13 +22,13 @@
     "@babel/core": "^7.29.7"
   },
   "bugs": {
-    "url": "https://github.com/su-ekachai/thai-id-generator/issues"
+    "url": "https://github.com/eakkz/thai-id-generator/issues"
   },
   "description": "Educational Thai national ID number generator (13 digits). For learning the checksum algorithm only.",
   "engines": {
     "bun": ">=1.1.0"
   },
-  "homepage": "https://github.com/su-ekachai/thai-id-generator#readme",
+  "homepage": "https://github.com/eakkz/thai-id-generator#readme",
   "license": "MIT",
   "private": true,
   "scripts": {

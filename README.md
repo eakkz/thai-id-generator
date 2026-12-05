@@ -1,6 +1,6 @@
 # Thai National ID Generator
 
-[![CI](https://github.com/su-ekachai/thai-id-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/su-ekachai/thai-id-generator/actions/workflows/ci.yml)
+[![CI](https://github.com/eakkz/thai-id-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/eakkz/thai-id-generator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![PWA](https://img.shields.io/badge/PWA-installable%20%2B%20offline-5A0FC8.svg)](https://web.dev/progressive-web-apps/)
@@ -12,7 +12,7 @@
 
 ## Demo
 
-`https://su-ekachai.github.io/thai-id-generator/`
+`https://eakkz.github.io/thai-id-generator/`
 
 ## Features
 
@@ -88,7 +88,7 @@ thai-id-generator/
 ### Installation
 
 ```bash
-git clone https://github.com/su-ekachai/thai-id-generator.git
+git clone https://github.com/eakkz/thai-id-generator.git
 cd thai-id-generator
 bun install
 ```
