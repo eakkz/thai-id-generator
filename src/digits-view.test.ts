@@ -14,9 +14,8 @@ describe('renderDigitsBreakdown', () => {
   it('renders five color-coded segment chips with the digits from the input', () => {
     renderDigitsBreakdown(container, '1012345678907');
     const chips = container.querySelectorAll<HTMLElement>('[data-testid="digits-segments"] > div');
-    // 5 chips + 5 labels = 10 grid children
-    expect(chips).toHaveLength(10);
-    const digitTexts = Array.from(chips).slice(0, 5).map((c) => c.textContent);
+    expect(chips).toHaveLength(5);
+    const digitTexts = Array.from(chips).map((c) => c.textContent);
     expect(digitTexts).toEqual(['1', '0123', '45678', '90', '7']);
   });
 
@@ -39,6 +38,19 @@ describe('renderDigitsBreakdown', () => {
     expect(rows).toHaveLength(5);
     const positions = Array.from(rows).map((r) => r.querySelector('td')?.textContent?.trim());
     expect(positions).toEqual(['1', '2–5', '6–10', '11–12', '13']);
+  });
+
+  it("shows each segment's digits as a coloured chip in the reference table", () => {
+    renderDigitsBreakdown(container, '1012345678907');
+    const labelCell = container.querySelectorAll('table tbody tr')[1]!.querySelectorAll('td')[1]!;
+    const chip = labelCell.querySelector('span.segment-location');
+    expect(chip?.textContent).toBe('0123');
+    expect(labelCell.textContent).toContain('Location');
+  });
+
+  it('renders no truncated or sub-12px labels', () => {
+    renderDigitsBreakdown(container, '1012345678907');
+    expect(container.querySelector('.truncate, .text-\\[10px\\]')).toBeNull();
   });
 
   it('renders all 8 person-type codes', () => {
@@ -71,6 +83,14 @@ describe('renderDigitsBreakdown', () => {
     expect(container.firstChild).not.toBe(firstChild);
     expect(container.querySelectorAll('table')).toHaveLength(1);
     expect(container.querySelectorAll('dl')).toHaveLength(1);
+  });
+
+  it('makes the table scroller a named, keyboard-focusable region', () => {
+    renderDigitsBreakdown(container, '1012345678907');
+    const scroller = container.querySelector<HTMLElement>('.overflow-x-auto')!;
+    expect(scroller.tabIndex).toBe(0);
+    expect(scroller.getAttribute('role')).toBe('region');
+    expect(scroller.getAttribute('aria-label')).toBe('What each digit represents');
   });
 
   it('rejects malformed input', () => {

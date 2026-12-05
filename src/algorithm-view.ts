@@ -32,6 +32,11 @@ export function renderAlgorithmTrace(container: HTMLElement, first12: string): v
   container.appendChild(intro);
 
   const wrap = el('div', 'overflow-x-auto rounded-lg border border-app-border');
+  // A narrow screen or 200% text can make the table scroll sideways; a named,
+  // focusable region lets keyboard users scroll it (WCAG 2.1.1).
+  wrap.tabIndex = 0;
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-label', t('algo.heading'));
   const table = el('table', 'w-full text-sm');
   const thead = document.createElement('thead');
   const headRow = el('tr', 'text-left text-xs uppercase tracking-wide text-muted');

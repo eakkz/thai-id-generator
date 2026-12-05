@@ -4,9 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Self-hosted variable fonts. Noto Sans Thai Looped — the looped Thai script
-   reads more legibly than the loopless cut at body sizes; see
-   docs/FONT-AUDIT.md. One file per subset covers the full wght 100..900
-   axis; one JetBrains Mono file covers wght 100..800. The fallback alias
+   reads more legibly than the loopless cut at body sizes. One file per
+   subset covers the full wght 100..900 axis; one JetBrains Mono file covers wght 100..800. The fallback alias
    uses local('Arial') with ascent / descent / line-gap overrides derived
    from Noto's OS/2 metrics (UPM 1000, sTypoAscender 1069, sTypoDescender
    293, sTypoLineGap 0) so the line-box height matches the eventual font
@@ -42,11 +41,17 @@
   line-gap-override: 0%;
 }
 
-/* Update banner — bottom-right toast styled with Thai-flag accent. */
+/* Update banner — bottom-right toast styled with Thai-flag accent. The
+   offsets add the safe-area insets so the toast clears the iPhone home
+   indicator in standalone mode, and the `left` offset caps its width on
+   narrow phones so the message wraps instead of truncating. */
 .pwa-update-banner {
   position: fixed;
-  bottom: 1rem;
-  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  right: calc(1rem + env(safe-area-inset-right));
+  left: calc(1rem + env(safe-area-inset-left));
+  margin-left: auto;
+  width: fit-content;
   z-index: 50;
   display: inline-flex;
   align-items: center;
@@ -58,15 +63,13 @@
   border: 1px solid var(--color-app-border);
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.25);
   font-size: 0.875rem;
-  max-width: calc(100vw - 2rem);
 }
 .pwa-update-banner__text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 1;
 }
 .pwa-update-banner__reload {
-  min-height: 36px;
+  flex-shrink: 0;
+  min-height: 44px;
   padding: 0.375rem 0.75rem;
   border-radius: 0.5rem;
   background: var(--color-app-accent);
@@ -83,8 +86,9 @@
   cursor: not-allowed;
 }
 .pwa-update-banner__dismiss {
-  min-height: 36px;
-  min-width: 36px;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 0.5rem;
   background: transparent;
   color: var(--color-app-muted);
@@ -111,6 +115,7 @@
   --color-app-border: #e2e8f0;
   --color-app-accent: #1f3a93;
   --color-app-accent-strong: #152a6e;
+  --color-app-accent-hover: #152a6e;
   --color-app-accent-soft: #eef2fc;
 
   /* Segment chip palette used by the digit-meaning breakdown.
@@ -142,9 +147,11 @@
  *
  * The dark accent `#3b5bdb` lifts the light `#1f3a93` for visibility while
  * preserving hue. White text on `#3b5bdb` measures 5.67:1 (WCAG AA normal
- * text) on the primary Generate button, and the accent itself measures 3.49:1
+ * text) on the primary button, and the accent itself measures 3.49:1
  * against `#0c0a09` (WCAG 1.4.11 non-text contrast). `#9db1ff` text measures
- * 8.47:1 on the `#1c1917` surface. The check-digit crimson keeps the lifted
+ * 8.47:1 on the `#1c1917` surface. The hover fill `#3350c4` darkens the
+ * accent so white button text keeps 6.81:1; `#9db1ff` is a text colour and
+ * measures 2.06:1 under white text, so it never serves as a button fill. The check-digit crimson keeps the lifted
  * `#c8203f` / `#f4546f` pair.
  *
  * The border moves from `#27272a` (zinc-800) to `#292524` (stone-800) so the
@@ -158,6 +165,7 @@
   --color-app-border: #292524;
   --color-app-accent: #3b5bdb;
   --color-app-accent-strong: #9db1ff;
+  --color-app-accent-hover: #3350c4;
   --color-app-accent-soft: rgb(59 91 219 / 0.16);
 
   /* Segment chip overrides for dark mode. Backgrounds use the matching

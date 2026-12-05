@@ -32,6 +32,16 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Preload the monospace face: the generated ID renders in it, and
+         without a preload the first ID paints in the fallback face and
+         then swaps. -->
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="min-h-dvh bg-app-bg text-app">
@@ -44,7 +54,8 @@
 
     <div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-10">
       <!-- Header -->
-      <header class="flex flex-wrap items-center justify-between gap-3">
+      <header>
+        <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <img src="icons/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 shrink-0" />
           <h1 class="text-lg font-semibold tracking-tight sm:text-2xl" data-i18n="app.title">โปรแกรมสร้างเลขบัตรประชาชนไทย</h1>
@@ -113,11 +124,11 @@
             </svg>
           </button>
         </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted" data-i18n="app.subtitle">
+          ตัวอย่างการสุ่มเลขบัตรประชาชนไทย 13 หลัก เพื่อการศึกษาเท่านั้น
+        </p>
       </header>
-
-      <p class="mt-2 text-sm leading-relaxed text-muted" data-i18n="app.subtitle">
-        ตัวอย่างการสุ่มเลขบัตรประชาชนไทย 13 หลัก เพื่อการศึกษาเท่านั้น
-      </p>
 
       <main id="main" class="mt-8 flex flex-1 flex-col gap-6">
         <!-- ID display card -->
@@ -131,7 +142,7 @@
             class="select-all font-mono font-bold tabular-nums text-app"
             aria-live="polite"
           >
-            <span class="text-muted font-normal text-xl sm:text-2xl" data-i18n="id.placeholder">
+            <span class="font-sans tracking-normal text-muted font-normal text-xl sm:text-2xl" data-i18n="id.placeholder">
               กดปุ่ม “สุ่ม” เพื่อสร้างหมายเลข 13 หลัก
             </span>
           </div>
@@ -144,7 +155,7 @@
             <button
               id="btn-generate"
               type="button"
-              class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-app-accent px-4 py-2.5 text-sm font-semibold text-white cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-accent-strong active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-app-accent px-4 py-2.5 text-sm font-semibold text-white cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <svg
                 class="h-4 w-4"
@@ -165,10 +176,10 @@
               id="btn-copy"
               type="button"
               disabled
-              class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-4 py-2.5 text-sm font-semibold text-app cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-surface-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+              class="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-4 py-2.5 text-sm font-semibold text-app cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-surface-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
             >
               <svg
-                class="h-4 w-4"
+                class="h-4 w-4 group-data-[copied=true]:hidden"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -180,9 +191,24 @@
                 <rect x="9" y="9" width="13" height="13" rx="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
+              <svg
+                class="hidden h-4 w-4 group-data-[copied=true]:block"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               <span id="btn-copy-label" data-i18n="id.copy">คัดลอก</span>
             </button>
           </div>
+          <!-- Copy result for assistive technology. Hidden on success because
+               the button label changes; shown on failure. -->
+          <p id="copy-status" role="status" class="sr-only mt-2 text-sm text-app"></p>
         </section>
 
         <!-- Disclaimer — placed directly under the ID card so the
@@ -259,7 +285,7 @@
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </summary>
-            <div id="algo-body" class="border-t border-app-border px-6 py-5"></div>
+            <div id="algo-body" class="border-t border-app-border px-4 sm:px-6 py-5"></div>
           </details>
         </section>
       </main>

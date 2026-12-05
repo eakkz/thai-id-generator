@@ -50,6 +50,7 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   const btnGenerate = byId<HTMLButtonElement>('btn-generate');
   const btnCopy = byId<HTMLButtonElement>('btn-copy');
   const btnCopyLabel = byId<HTMLSpanElement>('btn-copy-label');
+  const copyStatus = byId<HTMLParagraphElement>('copy-status');
   const themeToggle = byId<HTMLButtonElement>('theme-toggle');
   const langEn = byId<HTMLButtonElement>('lang-en');
   const langTh = byId<HTMLButtonElement>('lang-th');
@@ -70,7 +71,17 @@ export function bootstrap(options: BootstrapOptions = {}): void {
     btnCopy.disabled = false;
   }
 
+  // The status region announces copy results to assistive technology. A
+  // success stays visually hidden because the button label already changes;
+  // a failure is shown so sighted users learn to copy the selected number by
+  // hand.
+  function setCopyStatus(text: string, visible: boolean): void {
+    copyStatus.textContent = text;
+    copyStatus.classList.toggle('sr-only', !visible);
+  }
+
   function onGenerate(): void {
+    setCopyStatus('', false);
     const raw = generateThaiId();
     setIdDisplay(raw);
     renderAlgorithmTrace(algoBody, raw.slice(0, 12));
@@ -89,12 +100,18 @@ export function bootstrap(options: BootstrapOptions = {}): void {
       await navigator.clipboard.writeText(currentRawId);
     } catch (err) {
       log.warn('navigator.clipboard.writeText rejected', err);
+      setCopyStatus(t('id.copyFailed'), true);
+      document.getSelection()?.selectAllChildren(idDisplay);
       return;
     }
     btnCopyLabel.textContent = t('id.copied');
+    btnCopy.dataset.copied = 'true';
+    setCopyStatus(t('id.copied'), false);
     if (copyResetTimer !== undefined) window.clearTimeout(copyResetTimer);
     copyResetTimer = window.setTimeout(() => {
       btnCopyLabel.textContent = t('id.copy');
+      delete btnCopy.dataset.copied;
+      setCopyStatus('', false);
     }, COPY_RESET_MS);
   }
 
@@ -112,6 +129,7 @@ export function bootstrap(options: BootstrapOptions = {}): void {
 
   function selectLang(lang: Lang): void {
     setLang(lang);
+    setCopyStatus('', false);
     langEn.setAttribute('aria-pressed', String(lang === 'en'));
     langTh.setAttribute('aria-pressed', String(lang === 'th'));
     updateThemeToggleAria();

@@ -65,8 +65,9 @@ const TYPE_CODES = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
  * The view consists of three blocks built with safe DOM APIs:
  *
  *  - A CSS-grid row of five colour-coded chips, each carrying its segment of
- *    the raw ID and an aligned label row underneath.
- *  - A reference table mapping each position range to its label and meaning.
+ *    the raw ID.
+ *  - A reference table mapping each position range to its chip, label, and
+ *    meaning.
  *  - A person-type code table covering positions 1–8 of digit 1.
  *
  * Re-invoking on the same container replaces previous content.
@@ -87,7 +88,7 @@ export function renderDigitsBreakdown(container: HTMLElement, rawId: string): vo
   container.appendChild(intro);
 
   container.appendChild(buildSegmentGrid(rawId));
-  container.appendChild(buildReferenceTable());
+  container.appendChild(buildReferenceTable(rawId));
   container.appendChild(buildTypeCodesTable());
 }
 
@@ -103,14 +104,15 @@ export function clearDigitsBreakdown(container: HTMLElement): void {
 
 function buildSegmentGrid(rawId: string): HTMLElement {
   // grid-cols-13: each column = one digit. Each segment spans `end - start`
-  // columns so labels stay aligned to their digit group across viewports.
+  // columns so chip widths stay proportional to their digit count.
   const grid = el(
     'div',
     'grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 sm:gap-1.5 mb-5',
   );
   grid.dataset.testid = 'digits-segments';
 
-  // Row 1 — digit chips
+  // Labels are not repeated under the chips: a one-digit column is narrower
+  // than any label, so the reference table pairs each label with its chip.
   for (const seg of SEGMENTS) {
     const chip = el(
       'div',
@@ -122,28 +124,22 @@ function buildSegmentGrid(rawId: string): HTMLElement {
     grid.appendChild(chip);
   }
 
-  // Row 2 — segment labels
-  for (const seg of SEGMENTS) {
-    const label = el(
-      'div',
-      'flex items-center justify-center text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-muted truncate',
-    );
-    label.style.gridColumn = `span ${seg.end - seg.start} / span ${seg.end - seg.start}`;
-    label.textContent = t(seg.labelKey);
-    grid.appendChild(label);
-  }
-
   return grid;
 }
 
-function buildReferenceTable(): HTMLElement {
+function buildReferenceTable(rawId: string): HTMLElement {
   const wrap = el('div', 'overflow-x-auto rounded-lg border border-app-border mb-5');
+  // A narrow screen or 200% text can make the table scroll sideways; a named,
+  // focusable region lets keyboard users scroll it (WCAG 2.1.1).
+  wrap.tabIndex = 0;
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-label', t('digits.heading'));
   const table = el('table', 'w-full text-sm');
 
   const thead = document.createElement('thead');
   const headRow = el('tr', 'text-left text-xs uppercase tracking-wide text-muted');
   for (const key of ['digits.col.position', 'digits.col.label', 'digits.col.meaning']) {
-    const th = el('th', 'py-2 px-3 font-semibold');
+    const th = el('th', 'py-2 px-2 sm:px-3 font-semibold');
     th.scope = 'col';
     th.textContent = t(key);
     headRow.appendChild(th);
@@ -154,9 +150,16 @@ function buildReferenceTable(): HTMLElement {
   const tbody = document.createElement('tbody');
   for (const seg of SEGMENTS) {
     const tr = el('tr', 'border-t border-app-border align-top');
-    tr.appendChild(cell(seg.range, 'py-2 px-3 font-mono tabular-nums text-muted whitespace-nowrap'));
-    tr.appendChild(cell(t(seg.labelKey), 'py-2 px-3 font-semibold whitespace-nowrap'));
-    tr.appendChild(cell(t(seg.meaningKey), 'py-2 px-3 leading-relaxed text-muted'));
+    tr.appendChild(cell(seg.range, 'py-2 px-2 sm:px-3 font-mono tabular-nums text-muted whitespace-nowrap'));
+    const labelCell = el('td', 'py-2 px-2 sm:px-3 font-semibold');
+    const chip = el(
+      'span',
+      `mr-2 inline-flex rounded px-1.5 font-mono tabular-nums font-bold ring-1 ${seg.chipClass}`,
+    );
+    chip.textContent = rawId.slice(seg.start, seg.end);
+    labelCell.append(chip, t(seg.labelKey));
+    tr.appendChild(labelCell);
+    tr.appendChild(cell(t(seg.meaningKey), 'py-2 px-2 sm:px-3 leading-relaxed text-muted'));
     tbody.appendChild(tr);
   }
   table.appendChild(tbody);
