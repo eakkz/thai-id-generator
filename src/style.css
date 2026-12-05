@@ -4,12 +4,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Self-hosted variable fonts. Noto Sans Thai Looped — the looped Thai script
-   reads more legibly than the loopless cut at body sizes. One file per
-   subset covers the full wght 100..900 axis; one JetBrains Mono file covers wght 100..800. The fallback alias
-   uses local('Arial') with ascent / descent / line-gap overrides derived
-   from Noto's OS/2 metrics (UPM 1000, sTypoAscender 1069, sTypoDescender
-   293, sTypoLineGap 0) so the line-box height matches the eventual font
-   during the swap window and CLS stays at zero. */
+   reads more legibly than the loopless cut at body sizes. One file per subset
+   covers the full wght 100..900 axis; one JetBrains Mono file covers wght
+   100..800. The fallback alias uses local('Arial') with ascent / descent /
+   line-gap overrides derived from Noto's OS/2 metrics (UPM 1000, sTypoAscender
+   1069, sTypoDescender 293, sTypoLineGap 0) so the line-box height matches the
+   eventual font during the swap window and CLS stays at zero. */
 @font-face {
   font-family: 'Noto Sans Thai Looped';
   font-style: normal;
@@ -121,8 +121,9 @@
   /* Segment chip palette used by the digit-meaning breakdown.
    * Each segment defines a background, foreground, and ring colour so the
    * five logical groups stay visually distinct without relying on colour
-   * alone (each chip also carries a label and an aria-label). Values are
-   * derived from Tailwind's blue / emerald / amber / violet 50–200 ramp. */
+   * alone (each grid chip carries an aria-label, and the reference table
+   * pairs each chip with its label). Values are derived from Tailwind's
+   * blue / emerald / amber / violet 50–200 ramp. */
   --color-segment-type-bg: #eff6ff;
   --color-segment-type-text: #1e3a8a;
   --color-segment-type-ring: #bfdbfe;
@@ -151,8 +152,8 @@
  * against `#0c0a09` (WCAG 1.4.11 non-text contrast). `#9db1ff` text measures
  * 8.47:1 on the `#1c1917` surface. The hover fill `#3350c4` darkens the
  * accent so white button text keeps 6.81:1; `#9db1ff` is a text colour and
- * measures 2.06:1 under white text, so it never serves as a button fill. The check-digit crimson keeps the lifted
- * `#c8203f` / `#f4546f` pair.
+ * measures 2.06:1 under white text, so it never serves as a button fill.
+ * The check-digit crimson keeps the lifted `#c8203f` / `#f4546f` pair.
  *
  * The border moves from `#27272a` (zinc-800) to `#292524` (stone-800) so the
  * neutral family matches the surfaces above and below it. */
@@ -339,7 +340,6 @@
  * explicit border so the surface delineation survives when user colour
  * overrides flatten the design tokens. */
 @media (forced-colors: active) {
-  #warning,
   .pwa-update-banner,
   details {
     border: 1px solid CanvasText;

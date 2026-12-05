@@ -70,7 +70,6 @@ export function bootstrap(options: BootstrapOptions = {}): void {
     const value = el('span', '');
     value.textContent = formatThaiId(raw);
     idDisplay.appendChild(value);
-    btnCopy.disabled = false;
   }
 
   // The status region announces copy results to assistive technology. A
@@ -160,6 +159,16 @@ export function bootstrap(options: BootstrapOptions = {}): void {
   btnGenerate.addEventListener('click', onGenerate);
   btnCopy.addEventListener('click', () => {
     void onCopy();
+  });
+  // A hand copy of the number, the fallback after a failed Copy, drops the
+  // dashes so form fields limited to 13 characters accept the paste.
+  // Selections that reach past the number keep the browser's default copy.
+  idDisplay.addEventListener('copy', (event) => {
+    const selection = document.getSelection();
+    if (!selection || !event.clipboardData) return;
+    if (!idDisplay.contains(selection.anchorNode) || !idDisplay.contains(selection.focusNode)) return;
+    event.clipboardData.setData('text/plain', selection.toString().replaceAll('-', ''));
+    event.preventDefault();
   });
   themeToggle.addEventListener('click', onToggleTheme);
   langEn.addEventListener('click', () => selectLang('en'));

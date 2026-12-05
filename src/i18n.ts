@@ -27,7 +27,7 @@ const STRINGS: Record<Lang, StringTable> = {
     "id.section": "Generated Thai national ID",
     "id.copy": "Copy",
     "id.copied": "Copied",
-    "id.copyFailed": "Copy failed. Press and hold the number to copy it.",
+    "id.copyFailed": "Copy failed. Select the number and copy it yourself.",
     "id.generate": "New number",
     "algo.heading": "How the algorithm works",
     "algo.intro":
@@ -93,7 +93,7 @@ const STRINGS: Record<Lang, StringTable> = {
     "id.section": "เลขบัตรประชาชนที่สุ่มได้",
     "id.copy": "คัดลอก",
     "id.copied": "คัดลอกแล้ว",
-    "id.copyFailed": "คัดลอกไม่สำเร็จ กดค้างที่หมายเลขเพื่อคัดลอกเอง",
+    "id.copyFailed": "คัดลอกไม่สำเร็จ เลือกหมายเลขแล้วคัดลอกเอง",
     "id.generate": "สุ่มใหม่",
     "algo.heading": "อัลกอริทึมทำงานอย่างไร",
     "algo.intro":

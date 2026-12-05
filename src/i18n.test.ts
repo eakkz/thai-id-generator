@@ -27,10 +27,12 @@ describe('t', () => {
     }
     setLang('th');
     expect(t('warning.summary')).toBe('เลขสมมติเพื่อการศึกษา ห้ามใช้แอบอ้างหรือกรอกเอกสารจริง');
+    expect(t('id.copyFailed')).toBe('คัดลอกไม่สำเร็จ เลือกหมายเลขแล้วคัดลอกเอง');
     setLang('en');
     expect(t('warning.summary')).toBe(
       'Sample number for learning. Never use it to impersonate anyone or on real forms.',
     );
+    expect(t('id.copyFailed')).toBe('Copy failed. Select the number and copy it yourself.');
   });
 
   it('falls back to the key when not found in the table', () => {

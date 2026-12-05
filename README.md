@@ -17,7 +17,7 @@ The live site runs at <https://eakkz.github.io/thai-id-generator/>.
 ## Features
 
 - Generates a 13-digit number that satisfies the check-digit formula of the Department of Provincial Administration. A number is ready on page load, so one tap on Copy places its 13 digits, without separators, on the clipboard.
-- Keeps a one-line misuse warning directly under the Copy button. The warning expands in place to the full educational-use disclaimer.
+- Keeps a short misuse warning directly under the Copy button. The warning expands in place to the full educational-use disclaimer.
 - Shows the checksum math step by step: each digit's weight and product, the sum, and the remainder modulo 11.
 - Breaks the ID into colour-coded segments that explain each position, including the eight person-type codes for position 1.
 - Opens in Thai by default. Header toggles switch the language between Thai and English and the theme between light and dark, and both choices persist across visits.

@@ -22,7 +22,7 @@ describe('renderDigitsBreakdown', () => {
   it('uses the same number of grid-column spans as the segment length', () => {
     renderDigitsBreakdown(container, '1012345678907');
     const chips = container.querySelectorAll<HTMLElement>('[data-testid="digits-segments"] > div');
-    const spans = Array.from(chips).slice(0, 5).map((c) => c.style.gridColumn);
+    const spans = Array.from(chips).map((c) => c.style.gridColumn);
     expect(spans).toEqual([
       'span 1 / span 1',
       'span 4 / span 4',
