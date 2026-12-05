@@ -79,7 +79,7 @@
   transition: background-color 200ms;
 }
 .pwa-update-banner__reload:hover {
-  background: var(--color-app-accent-strong);
+  background: var(--color-app-accent-hover);
 }
 .pwa-update-banner__reload:disabled {
   opacity: 0.6;

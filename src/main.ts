@@ -80,7 +80,18 @@ export function bootstrap(options: BootstrapOptions = {}): void {
     copyStatus.classList.toggle('sr-only', !visible);
   }
 
+  // Returns the Copy button to its idle label and icon and cancels a pending
+  // reset, so "Copied" never outlives the copy it reports: a new number, a
+  // language switch, or a failed copy each end it at once.
+  function resetCopyButton(): void {
+    if (copyResetTimer !== undefined) window.clearTimeout(copyResetTimer);
+    copyResetTimer = undefined;
+    btnCopyLabel.textContent = t('id.copy');
+    delete btnCopy.dataset.copied;
+  }
+
   function onGenerate(): void {
+    resetCopyButton();
     setCopyStatus('', false);
     const raw = generateThaiId();
     setIdDisplay(raw);
@@ -100,17 +111,17 @@ export function bootstrap(options: BootstrapOptions = {}): void {
       await navigator.clipboard.writeText(currentRawId);
     } catch (err) {
       log.warn('navigator.clipboard.writeText rejected', err);
+      resetCopyButton();
       setCopyStatus(t('id.copyFailed'), true);
       document.getSelection()?.selectAllChildren(idDisplay);
       return;
     }
+    resetCopyButton();
     btnCopyLabel.textContent = t('id.copied');
     btnCopy.dataset.copied = 'true';
     setCopyStatus(t('id.copied'), false);
-    if (copyResetTimer !== undefined) window.clearTimeout(copyResetTimer);
     copyResetTimer = window.setTimeout(() => {
-      btnCopyLabel.textContent = t('id.copy');
-      delete btnCopy.dataset.copied;
+      resetCopyButton();
       setCopyStatus('', false);
     }, COPY_RESET_MS);
   }
@@ -129,6 +140,7 @@ export function bootstrap(options: BootstrapOptions = {}): void {
 
   function selectLang(lang: Lang): void {
     setLang(lang);
+    resetCopyButton();
     setCopyStatus('', false);
     langEn.setAttribute('aria-pressed', String(lang === 'en'));
     langTh.setAttribute('aria-pressed', String(lang === 'th'));
