@@ -55,8 +55,7 @@ thai-id-generator/
 ├── public/
 │   ├── fonts/                       Self-hosted woff2 subsets
 │   ├── icons/                       PWA icons + favicon (generated)
-│   ├── theme-init.js                Theme-flash prevention (loaded before bundle)
-│   └── .nojekyll                    Disable Jekyll on GitHub Pages
+│   └── theme-init.js                Theme-flash prevention (loaded before bundle)
 ├── src/
 │   ├── generator.ts                 checkDigit, generateThaiId, formatThaiId, traceCheckDigit
 │   ├── algorithm-view.ts            Step-by-step checksum table

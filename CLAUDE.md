@@ -112,7 +112,7 @@ Every code comment, JSDoc block, README, and `*.md` file in this repository foll
 
 - Source modules live directly in `src/`. No sub-folders. The algorithm (`generator.ts`) avoids DOM and `localStorage`; renderers (`*-view.ts`, `dom.ts`) build output through `src/dom.ts`; browser integrations (`i18n.ts`, `theme.ts`, `logger.ts`, `sw-register.ts`) wrap their respective platform APIs; `main.ts` wires everything together.
 - Tests live next to the file they cover with the suffix `.test.ts`. The `tests/` directory holds the Vitest setup file only.
-- `public/` files are copied verbatim into `dist/` by Vite. Use it for assets that must keep their filenames (icons, fonts, `theme-init.js`, `.nojekyll`).
+- `public/` files are copied verbatim into `dist/` by Vite. Use it for assets that must keep their filenames (icons, fonts, `theme-init.js`). Dotfiles are not deployed: `actions/upload-pages-artifact` v4 and later exclude them from the Pages artifact.
 
 ## Common patterns
 
