@@ -142,10 +142,11 @@
             aria-live="polite"
           ></div>
 
-          <!-- Copy is the primary action: a number exists on load, so every
-               visit ends in Copy, while Generate is used only for another
-               number. -->
-          <div class="mt-5 grid grid-cols-2 gap-2 sm:mt-6">
+          <!-- Copy is the primary action: a number exists on load, so a visit
+               needs only Copy, while Generate serves another number. The
+               columns stack when either would drop below 7rem, which keeps
+               labels inside their buttons at large text sizes. -->
+          <div class="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(7rem,100%),1fr))] gap-2 sm:mt-6">
             <button
               id="btn-generate"
               type="button"
@@ -225,7 +226,7 @@
               </svg>
               <!-- The expand label runs inline after the text, so it wraps
                    with it at any width or text size. -->
-              <span class="flex-1 leading-relaxed">
+              <span class="min-w-0 flex-1 leading-relaxed [overflow-wrap:break-word]">
                 <span data-i18n="warning.summary">เลขสมมติเพื่อการศึกษา ห้ามใช้แอบอ้างหรือกรอกเอกสารจริง</span>
                 <span class="ml-1 inline-flex items-center gap-1 whitespace-nowrap align-middle font-semibold">
                   <span data-i18n="warning.more">อ่านเพิ่ม</span>
