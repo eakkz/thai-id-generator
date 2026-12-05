@@ -198,13 +198,16 @@
     color-scheme: dark;
   }
   /* Fluid size for the 13-digit ID display. The formatted value is 17
-   * monospace glyphs of 0.6 em each, so `7.4vw` makes it 75.5% of the
-   * viewport width, inside the card's content box from 320 px upward; the
-   * `3rem` cap applies from about 650 px. `overflow-wrap: anywhere` is the
-   * safety net for 200% text, and `min-height` reserves the line before
-   * the first ID renders so nothing below it shifts. */
+   * monospace glyphs of 0.6 em each, so `9.5cqi` makes it 96.9% of the ID
+   * card's content box (`@container` on the card in `index.html`). Sizing
+   * from the card, not the viewport, keeps the number on one line when a
+   * larger text setting grows the card's padding: the number wraps only
+   * once the `1.25rem` floor is wider than the card, as at 200% text. The
+   * `3rem` cap applies from a 505 px content box. `overflow-wrap: anywhere`
+   * breaks at the dashes when the number wraps, and `min-height` reserves
+   * the line before the first ID renders so nothing below it shifts. */
   #id-display {
-    font-size: clamp(1.25rem, 7.4vw, 3rem);
+    font-size: clamp(1.25rem, 9.5cqi, 3rem);
     line-height: 1.1;
     min-height: 1.1em;
     overflow-wrap: anywhere;
