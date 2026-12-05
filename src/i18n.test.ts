@@ -10,12 +10,29 @@ beforeEach(() => {
 describe('t', () => {
   it('returns the EN string for a known key', () => {
     setLang('en');
-    expect(t('id.generate')).toBe('Generate');
+    expect(t('id.generate')).toBe('New number');
   });
 
   it('returns the TH string after setLang("th")', () => {
     setLang('th');
-    expect(t('id.generate')).toBe('สุ่ม');
+    expect(t('id.generate')).toBe('สุ่มใหม่');
+  });
+
+  it('translates the warning and copy-failure keys in both languages', () => {
+    for (const lang of ['en', 'th'] as const) {
+      setLang(lang);
+      for (const key of ['warning.summary', 'warning.more', 'id.copyFailed']) {
+        expect(t(key)).not.toBe(key);
+      }
+    }
+    setLang('th');
+    expect(t('warning.summary')).toBe('เลขสมมติเพื่อการศึกษา ห้ามใช้แอบอ้างหรือกรอกเอกสารจริง');
+    expect(t('id.copyFailed')).toBe('คัดลอกไม่สำเร็จ เลือกหมายเลขแล้วคัดลอกเอง');
+    setLang('en');
+    expect(t('warning.summary')).toBe(
+      'Sample number for learning. Never use it to impersonate anyone or on real forms.',
+    );
+    expect(t('id.copyFailed')).toBe('Copy failed. Select the number and copy it yourself.');
   });
 
   it('falls back to the key when not found in the table', () => {
@@ -99,9 +116,9 @@ describe('applyTranslations', () => {
     node.dataset.i18n = 'id.generate';
     document.body.appendChild(node);
     setLang('en');
-    expect(node.textContent).toBe('Generate');
+    expect(node.textContent).toBe('New number');
     setLang('th');
-    expect(node.textContent).toBe('สุ่ม');
+    expect(node.textContent).toBe('สุ่มใหม่');
   });
 
   it('skips elements whose i18n attribute value is empty', () => {

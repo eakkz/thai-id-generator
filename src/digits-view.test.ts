@@ -22,7 +22,7 @@ describe('renderDigitsBreakdown', () => {
   it('uses the same number of grid-column spans as the segment length', () => {
     renderDigitsBreakdown(container, '1012345678907');
     const chips = container.querySelectorAll<HTMLElement>('[data-testid="digits-segments"] > div');
-    const spans = Array.from(chips).slice(0, 5).map((c) => c.style.gridColumn);
+    const spans = Array.from(chips).map((c) => c.style.gridColumn);
     expect(spans).toEqual([
       'span 1 / span 1',
       'span 4 / span 4',
@@ -51,6 +51,12 @@ describe('renderDigitsBreakdown', () => {
   it('renders no truncated or sub-12px labels', () => {
     renderDigitsBreakdown(container, '1012345678907');
     expect(container.querySelector('.truncate, .text-\\[10px\\]')).toBeNull();
+  });
+
+  it('labels the person-type codes with an h2 so heading levels follow the page h1', () => {
+    renderDigitsBreakdown(container, '1012345678907');
+    expect(container.querySelector('h3')).toBeNull();
+    expect(container.querySelector('h2')?.textContent).toBe('Person-type codes (position 1)');
   });
 
   it('renders all 8 person-type codes', () => {

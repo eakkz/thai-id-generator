@@ -9,10 +9,9 @@ const { bootstrap } = await import('./main');
 
 const FIXTURE_HTML = `
   <div id="id-display">
-    <span data-i18n="id.placeholder">Press Generate</span>
   </div>
   <button id="btn-generate" type="button"><span data-i18n="id.generate">Generate</span></button>
-  <button id="btn-copy" type="button" disabled><span id="btn-copy-label" data-i18n="id.copy">Copy</span></button>
+  <button id="btn-copy" type="button"><span id="btn-copy-label" data-i18n="id.copy">Copy</span></button>
   <p id="copy-status" role="status" class="sr-only"></p>
   <button id="theme-toggle" type="button" data-i18n-aria="theme.toggle.dark"></button>
   <button id="lang-en" type="button" aria-pressed="true">EN</button>
@@ -49,13 +48,22 @@ describe('bootstrap', () => {
     expect(display.textContent).toMatch(/^[1-8]-\d{4}-\d{5}-\d{2}-\d$/);
   });
 
-  it('enables the Copy button after the first generate', () => {
+  it('shows a formatted ID right after bootstrap', () => {
     bootstrap({ registerSW: false });
-    const generate = document.getElementById('btn-generate')!;
-    const copy = document.getElementById('btn-copy') as HTMLButtonElement;
-    expect(copy.disabled).toBe(true);
-    generate.click();
-    expect(copy.disabled).toBe(false);
+    expect(document.getElementById('id-display')!.textContent).toMatch(/^[1-8]-\d{4}-\d{5}-\d{2}-\d$/);
+    expect(document.getElementById('digits-body')!.childElementCount).toBeGreaterThan(0);
+    expect(document.getElementById('algo-body')!.childElementCount).toBeGreaterThan(0);
+  });
+
+  it('wraps each new number in a fresh span so the fade replays', () => {
+    bootstrap({ registerSW: false });
+    const display = document.getElementById('id-display')!;
+    const before = display.querySelector('span');
+    document.getElementById('btn-generate')!.click();
+    const after = display.querySelector('span');
+    expect(after).not.toBeNull();
+    expect(after).not.toBe(before);
+    expect(display.children).toHaveLength(1);
   });
 
   it('copies exactly 13 digits with no separators', async () => {
@@ -96,28 +104,6 @@ describe('bootstrap', () => {
     langEn.click();
     expect(langEn.getAttribute('aria-pressed')).toBe('true');
     expect(langTh.getAttribute('aria-pressed')).toBe('false');
-  });
-
-  it('triggers a generate when the algorithm details panel is first opened', () => {
-    bootstrap({ registerSW: false });
-    const details = document.getElementById('algo-details') as HTMLDetailsElement;
-    const display = document.getElementById('id-display')!;
-    expect(display.textContent).not.toMatch(/^\d-/);
-    details.open = true;
-    details.dispatchEvent(new Event('toggle'));
-    expect(display.textContent).toMatch(/^[1-8]-\d{4}-\d{5}-\d{2}-\d$/);
-  });
-
-  it('triggers a generate when the digit-breakdown panel is first opened', () => {
-    bootstrap({ registerSW: false });
-    const details = document.getElementById('digits-details') as HTMLDetailsElement;
-    const display = document.getElementById('id-display')!;
-    const body = document.getElementById('digits-body')!;
-    expect(body.childElementCount).toBe(0);
-    details.open = true;
-    details.dispatchEvent(new Event('toggle'));
-    expect(display.textContent).toMatch(/^[1-8]-\d{4}-\d{5}-\d{2}-\d$/);
-    expect(body.querySelector('[data-testid="digits-segments"]')).not.toBeNull();
   });
 
   it('renders the digit breakdown when Generate is clicked', () => {
@@ -192,6 +178,7 @@ describe('bootstrap', () => {
     // A failed copy must not report success.
     expect(document.getElementById('btn-copy-label')!.textContent).toBe('Copy');
   });
+
   it('announces a successful copy through the status region', async () => {
     vi.useFakeTimers();
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -219,7 +206,7 @@ describe('bootstrap', () => {
     document.getElementById('btn-copy')!.click();
     const status = document.getElementById('copy-status')!;
     await vi.waitFor(() =>
-      expect(status.textContent).toBe('Copy failed. Press and hold the number to copy it.'),
+      expect(status.textContent).toBe('Copy failed. Select the number and copy it yourself.'),
     );
     expect(status.classList.contains('sr-only')).toBe(false);
     expect(document.getSelection()?.toString().replace(/-/g, '')).toMatch(/^\d{13}$/);
@@ -292,6 +279,45 @@ describe('bootstrap', () => {
     expect(document.getElementById('btn-copy-label')!.textContent).toBe('Copy');
     expect(copy.dataset.copied).toBeUndefined();
     vi.advanceTimersByTime(1600);
-    expect(status.textContent).toBe('Copy failed. Press and hold the number to copy it.');
+    expect(status.textContent).toBe('Copy failed. Select the number and copy it yourself.');
+  });
+
+  it('shows the failure message when the Clipboard API is missing', async () => {
+    const original = navigator.clipboard;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    try {
+      bootstrap({ registerSW: false });
+      document.getElementById('lang-en')!.click();
+      document.getElementById('btn-copy')!.click();
+      const status = document.getElementById('copy-status')!;
+      await vi.waitFor(() => expect(status.classList.contains('sr-only')).toBe(false));
+      expect(status.textContent).toBe('Copy failed. Select the number and copy it yourself.');
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: original });
+    }
+  });
+
+  it('copies the selected number by hand as raw digits', () => {
+    bootstrap({ registerSW: false });
+    const display = document.getElementById('id-display')!;
+    document.getSelection()!.selectAllChildren(display);
+    const setData = vi.fn();
+    const event = new Event('copy', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', { value: { setData } });
+    display.firstElementChild!.dispatchEvent(event);
+    expect(setData).toHaveBeenCalledWith('text/plain', display.textContent!.replaceAll('-', ''));
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('keeps the default copy when the selection reaches past the number', () => {
+    bootstrap({ registerSW: false });
+    const display = document.getElementById('id-display')!;
+    document.getSelection()!.selectAllChildren(document.body);
+    const setData = vi.fn();
+    const event = new Event('copy', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', { value: { setData } });
+    display.firstElementChild!.dispatchEvent(event);
+    expect(setData).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
   });
 });

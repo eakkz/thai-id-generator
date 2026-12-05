@@ -152,12 +152,16 @@ function buildReferenceTable(rawId: string): HTMLElement {
     const tr = el('tr', 'border-t border-app-border align-top');
     tr.appendChild(cell(seg.range, 'py-2 px-2 sm:px-3 font-mono tabular-nums text-muted whitespace-nowrap'));
     const labelCell = el('td', 'py-2 px-2 sm:px-3 font-semibold');
+    // The chip sits above the label in every row, and the label never wraps,
+    // so Thai compounds such as "ตรวจสอบ" stay whole.
     const chip = el(
       'span',
-      `mr-2 inline-flex rounded px-1.5 font-mono tabular-nums font-bold ring-1 ${seg.chipClass}`,
+      `mb-1 flex w-fit rounded px-1.5 font-mono tabular-nums font-bold ring-1 ${seg.chipClass}`,
     );
     chip.textContent = rawId.slice(seg.start, seg.end);
-    labelCell.append(chip, t(seg.labelKey));
+    const label = el('span', 'whitespace-nowrap');
+    label.textContent = t(seg.labelKey);
+    labelCell.append(chip, label);
     tr.appendChild(labelCell);
     tr.appendChild(cell(t(seg.meaningKey), 'py-2 px-2 sm:px-3 leading-relaxed text-muted'));
     tbody.appendChild(tr);
@@ -170,7 +174,9 @@ function buildReferenceTable(rawId: string): HTMLElement {
 function buildTypeCodesTable(): HTMLElement {
   const wrap = el('section', 'rounded-lg border border-app-border');
 
-  const heading = el('h3', 'flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted px-3 py-2 border-b border-app-border');
+  // h2, not h3: the summaries above are not headings, so the page outline
+  // runs h1 then this heading.
+  const heading = el('h2', 'flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted px-3 py-2 border-b border-app-border');
   heading.textContent = t('digits.type.heading');
   wrap.appendChild(heading);
 

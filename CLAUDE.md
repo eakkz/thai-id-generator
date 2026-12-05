@@ -34,7 +34,7 @@ All source modules live directly under `src/`. There are no sub-folders. Each mo
 | File | Responsibility |
 | --- | --- |
 | `src/generator.ts` | Pure algorithm. Must not import DOM, `window`, `document`, `navigator`, or `localStorage`. |
-| `src/dom.ts` | Safe DOM construction helpers (`el`, `cell`, `text`, `clearChildren`). |
+| `src/dom.ts` | Safe DOM construction helpers (`el`, `cell`, `clearChildren`). |
 | `src/algorithm-view.ts`, `src/digits-view.ts`, `src/update-banner.ts` | DOM renderers. Build output through `src/dom.ts`. Each exports a `render*` / `clear*` pair. |
 | `src/i18n.ts`, `src/theme.ts`, `src/logger.ts`, `src/sw-register.ts` | Browser-platform integrations. Each wraps one platform concern (string table, theme persistence, console logging, service-worker registration). |
 | `src/main.ts` | Composition root. Wires the renderers, the algorithm, and the platform modules to the DOM declared in `index.html`. The only module allowed to run code at import time. |
@@ -46,7 +46,7 @@ All source modules live directly under `src/`. There are no sub-folders. Each mo
 | TypeScript strictness | `strict: true`, `noUncheckedIndexedAccess: true`, `verbatimModuleSyntax: true`. Never relax these. |
 | `any` | Never use `any`. Use `unknown` and narrow. |
 | Type assertions (`as`) | Avoid. Use type narrowing or `satisfies`. The only acceptable assertion is at DOM boundaries (e.g. `as HTMLDetailsElement`). |
-| DOM construction | Always use `src/dom.ts` helpers (`el`, `cell`, `text`, `clearChildren`). The HTML-string DOM APIs are forbidden. |
+| DOM construction | Always use `src/dom.ts` helpers (`el`, `cell`, `clearChildren`). The HTML-string DOM APIs are forbidden. |
 | Randomness | `crypto.getRandomValues` only. Never `Math.random`. |
 | Styling | Tailwind v4 utility classes and `@theme` tokens. Custom CSS only in `src/style.css` under explicit `@layer base` or `@utility` blocks. |
 | i18n key naming | Dotted: `group.subgroup.value`. Add the key in both EN and TH tables in `src/i18n.ts`. |
@@ -121,7 +121,7 @@ Every code comment, JSDoc block, README, and `*.md` file in this repository foll
 Every renderer constructs its output through `src/dom.ts`:
 
 ```ts
-import { el, cell, text, clearChildren } from './dom';
+import { el, cell, clearChildren } from './dom';
 
 clearChildren(container);
 const row = el('tr', 'border-t');
@@ -145,7 +145,7 @@ log.error('SW registration failed', err);
 
 ### `render*` / `clear*` symmetry
 
-Every DOM component exports both `renderX(container, ...)` and `clearX(container)`. The bootstrap routine calls `clearX` once at start-up so the panel begins in a known empty state before any user interaction.
+Every DOM component exports both `renderX(container, ...)` and `clearX(container)`. Each `renderX` empties its container before drawing, so a repeated render replaces the previous output; `clearX` empties a container on demand. The bootstrap routine generates an ID at start-up and renders both panels for it, so the page never shows an empty state.
 
 ### Segment-chip utility classes
 

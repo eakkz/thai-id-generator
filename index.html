@@ -54,13 +54,15 @@
 
     <div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-10">
       <!-- Header -->
-      <header>
-        <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
+      <!-- The title block grows from a zero basis with an 8rem floor: at
+           normal text sizes the toggles stay on the title's row, and at large
+           text sizes they wrap below instead of covering the title. -->
+      <header class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex min-w-32 flex-1 basis-0 items-center gap-2">
           <img src="icons/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 shrink-0" />
-          <h1 class="text-lg font-semibold tracking-tight sm:text-2xl" data-i18n="app.title">โปรแกรมสร้างเลขบัตรประชาชนไทย</h1>
+          <h1 class="text-base font-semibold leading-snug tracking-tight sm:text-2xl" data-i18n="app.title">โปรแกรมสร้างเลขบัตรประชาชนไทย</h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
           <!-- Language toggle -->
           <div
             class="inline-flex overflow-hidden rounded-full border border-app-border bg-app-surface text-xs font-semibold"
@@ -124,41 +126,34 @@
             </svg>
           </button>
         </div>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-muted" data-i18n="app.subtitle">
-          ตัวอย่างการสุ่มเลขบัตรประชาชนไทย 13 หลัก เพื่อการศึกษาเท่านั้น
-        </p>
       </header>
 
-      <main id="main" class="mt-8 flex flex-1 flex-col gap-6">
-        <!-- ID display card -->
+      <main id="main" class="mt-6 flex flex-1 flex-col gap-6 sm:mt-8">
+        <!-- ID card. The number, both actions, and the misuse warning share
+             one block so the warning is in view at the moment of copying. -->
         <section
           aria-label="เลขบัตรประชาชนที่สุ่มได้"
           data-i18n-aria="id.section"
-          class="rounded-2xl border border-app-border bg-app-surface p-6 sm:p-8 shadow-sm"
+          class="@container rounded-2xl border border-app-border bg-app-surface p-5 sm:p-8 shadow-sm"
         >
           <div
             id="id-display"
             class="select-all font-mono font-bold tabular-nums text-app"
             aria-live="polite"
-          >
-            <span class="font-sans tracking-normal text-muted font-normal text-xl sm:text-2xl" data-i18n="id.placeholder">
-              กดปุ่ม “สุ่ม” เพื่อสร้างหมายเลข 13 หลัก
-            </span>
-          </div>
-          <div class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-app-accent-soft px-2 py-0.5 text-xs font-semibold text-app-accent-strong">
-            <span aria-hidden="true">●</span>
-            <span>DEMO</span>
-          </div>
+          ></div>
 
-          <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+          <!-- Copy is the primary action: a number exists on load, so a visit
+               needs only Copy, while Generate serves another number. The
+               columns stack when either would drop below 7rem, which keeps
+               labels inside their buttons at large text sizes. -->
+          <div class="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(7rem,100%),1fr))] gap-2 sm:mt-6">
             <button
               id="btn-generate"
               type="button"
-              class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-app-accent px-4 py-2.5 text-sm font-semibold text-white cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm font-semibold text-app cursor-pointer transition-[color,background-color,border-color,transform] duration-200 hover:bg-app-surface-2 active:scale-[0.98]"
             >
               <svg
-                class="h-4 w-4"
+                class="h-4 w-4 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -170,16 +165,15 @@
                 <path d="M21 12a9 9 0 1 1-3-6.7" />
                 <path d="M21 3v6h-6" />
               </svg>
-              <span data-i18n="id.generate">สุ่ม</span>
+              <span data-i18n="id.generate">สุ่มใหม่</span>
             </button>
             <button
               id="btn-copy"
               type="button"
-              disabled
-              class="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-4 py-2.5 text-sm font-semibold text-app cursor-pointer transition-[colors,transform] duration-200 hover:bg-app-surface-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+              class="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-app-accent px-3 py-2.5 text-sm font-semibold text-white cursor-pointer transition-[color,background-color,border-color,transform] duration-200 hover:bg-app-accent-hover active:scale-[0.98]"
             >
               <svg
-                class="h-4 w-4 group-data-[copied=true]:hidden"
+                class="h-4 w-4 shrink-0 group-data-[copied=true]:hidden"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -192,7 +186,7 @@
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
               <svg
-                class="hidden h-4 w-4 group-data-[copied=true]:block"
+                class="hidden h-4 w-4 shrink-0 group-data-[copied=true]:block"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -209,36 +203,54 @@
           <!-- Copy result for assistive technology. Hidden on success because
                the button label changes; shown on failure. -->
           <p id="copy-status" role="status" class="sr-only mt-2 text-sm text-app"></p>
-        </section>
 
-        <!-- Disclaimer — placed directly under the ID card so the
-             educational scope is visible without expanding any panel. -->
-        <section
-          class="rounded-2xl border border-app-accent/30 bg-app-accent-soft p-5 sm:p-6"
-          role="note"
-        >
-          <h2 class="flex items-center gap-2 text-sm font-semibold text-app-accent-strong">
-            <svg
-              class="h-4 w-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <!-- Misuse warning: the summary states the two main prohibitions,
+               and the body holds the full disclaimer wording. -->
+          <details id="warning" class="group/warn mt-4 rounded-lg bg-app-accent-soft text-app-accent-strong">
+            <summary
+              class="flex min-h-11 cursor-pointer list-none items-start gap-2 rounded-lg px-3 py-2.5 text-sm [&::-webkit-details-marker]:hidden"
             >
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-            <span data-i18n="disclaimer.heading">เพื่อการศึกษาเท่านั้น</span>
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-app" data-i18n="disclaimer.body">
-            หมายเลขที่สร้างจากเครื่องมือนี้มีหลักตรวจสอบถูกต้องตามสูตรของเลขบัตรประชาชนไทย
-            มีไว้เพื่อศึกษาอัลกอริทึมเท่านั้น และไม่ใช่เลขจริงของบุคคลใด ห้ามนำไปแอบอ้างเป็นผู้อื่น
-            กรอกแบบฟอร์มจริง ฉ้อโกง หรือใช้ในทางใดก็ตามที่กระทบต่อตัวตนของบุคคลอื่น
-          </p>
+              <svg
+                class="mt-0.5 h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <!-- The expand label runs inline after the text, so it wraps
+                   with it at any width or text size. -->
+              <span class="min-w-0 flex-1 leading-relaxed [overflow-wrap:break-word]">
+                <span data-i18n="warning.summary">เลขสมมติเพื่อการศึกษา ห้ามใช้แอบอ้างหรือกรอกเอกสารจริง</span>
+                <span class="ml-1 inline-flex items-center gap-1 whitespace-nowrap align-middle font-semibold">
+                  <span data-i18n="warning.more">อ่านเพิ่ม</span>
+                  <svg
+                    class="h-4 w-4 transition-transform group-open/warn:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </span>
+            </summary>
+            <p class="px-3 pb-3 text-sm leading-relaxed text-app" data-i18n="disclaimer.body">
+              หมายเลขที่สร้างจากเครื่องมือนี้มีหลักตรวจสอบถูกต้องตามสูตรของเลขบัตรประชาชนไทย
+              มีไว้เพื่อศึกษาอัลกอริทึมเท่านั้น และไม่ใช่เลขจริงของบุคคลใด ห้ามนำไปแอบอ้างเป็นผู้อื่น
+              กรอกแบบฟอร์มจริง ฉ้อโกง หรือใช้ในทางใดก็ตามที่กระทบต่อตัวตนของบุคคลอื่น
+            </p>
+          </details>
         </section>
 
         <!-- Digit-meaning view -->
@@ -295,7 +307,7 @@
           href="https://github.com/eakkz/thai-id-generator"
           target="_blank"
           rel="noopener noreferrer"
-          class="underline-offset-4 hover:text-app hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="inline-block py-1 underline-offset-4 hover:text-app hover:underline"
           data-i18n="footer.source"
         >ซอร์สโค้ดบน GitHub</a>
       </footer>
